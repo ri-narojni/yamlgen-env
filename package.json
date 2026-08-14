@@ -1,0 +1,19 @@
+{
+  "name": "yamlgen-env",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Render YAML templates from environment variables and fail on missing keys.",
+  "author": "ri-narojni",
+  "license": "MIT",
+  "bin": {
+    "yamlgen": "./src/cli.ts"
+  },
+  "scripts": {
+    "render": "node --experimental-strip-types src/cli.ts",
+    "test": "node --test --experimental-strip-types tests/"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
