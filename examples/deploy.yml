@@ -1,0 +1,14 @@
+service: rpc-gateway
+release: ${RELEASE_TAG}
+endpoints:
+  primary: ${RPC_URL}
+  fallback: ${RPC_FALLBACK:-https://rpc.backup:8545}
+  archive: ${ARCHIVE_RPC:-https://archive.backup:8545}
+health:
+  path: /healthz
+  interval_seconds: 15
+limits:
+  max_connections: ${MAX_CONNECTIONS:-200}
+  request_timeout_ms: 4000
+logging:
+  level: ${LOG_LEVEL:-info}
